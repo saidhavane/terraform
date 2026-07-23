@@ -44,10 +44,13 @@ resource "aws_eip" "nat_eip" {
 }
 
 resource "aws_nat_gateway" "nat_gateway" {
-  subnet_id     = aws_subnet.public_subnet.id
   allocation_id = aws_eip.nat_eip.id
+  subnet_id     = aws_subnet.public_subnet.id
 
-  depends_on = [aws_internet_gateway.igw]
+  depends_on = [
+    aws_internet_gateway.igw,
+    aws_eip.nat_eip
+  ]
 
   tags = {
     Name = "nat-gateway"
@@ -96,6 +99,7 @@ resource "aws_security_group" "my_sg" {
   vpc_id      = aws_vpc.my_vpc.id
 
   ingress {
+    description = "SSH"
     from_port   = 22
     to_port     = 22
     protocol    = "tcp"
@@ -103,6 +107,7 @@ resource "aws_security_group" "my_sg" {
   }
 
   ingress {
+    description = "HTTP"
     from_port   = 80
     to_port     = 80
     protocol    = "tcp"
