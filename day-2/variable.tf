@@ -2,6 +2,10 @@ variable "ami" {
   default = "ami-0b1ed96948adabcd9"
 }
 
+variable "instance_type" {
+  default = "t2.micro"
+}
+
 variable "key_name" {
   default = "dummy"
 }
@@ -15,9 +19,9 @@ variable "volume_type" {
 }
 
 variable "tags" {
-  type=map(string)
+  type = map(string)
 
-  default ={
+  default = {
     Name = "webserver"
   }
 }
